@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: dlq-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dead_letter_queue
+    username: test
+    password: test
+
