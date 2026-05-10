@@ -1,5 +1,5 @@
 package com.dlq.dlq_service.enumeration;
 
 public enum Status {
-
+    DEAD,REPROCESSING, RESTORED
 }

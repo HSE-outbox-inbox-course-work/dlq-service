@@ -5,4 +5,9 @@ spring:
     url: jdbc:postgresql://localhost:5432/dead_letter_queue
     username: test
     password: test
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: dlq-group
+      auto-offset-reset: earliest
 
