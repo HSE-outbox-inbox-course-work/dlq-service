@@ -2,6 +2,7 @@ package com.dlq.dlq_service.controller;
 
 import com.dlq.dlq_service.dto.DeadLetterMessageDto;
 import com.dlq.dlq_service.service.DeadLetterService;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,19 +27,19 @@ public class DeadLetterController {
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public DeadLetterMessageDto getMessageById(@PathVariable("id") Long id) {
+    public DeadLetterMessageDto getMessageById(@PathVariable("id") @Positive(message = "Id should be > 0.") Long id) {
         return deadLetterService.getMessageById(id);
     }
 
-    @GetMapping("/status/{status}")
+    @GetMapping("/errortype/{errorType}")
     @ResponseStatus(HttpStatus.OK)
-    public List<DeadLetterMessageDto> getMessagesByStatus(@PathVariable("status") String status) {
-        return deadLetterService.getMessagesByStatus(status);
+    public List<DeadLetterMessageDto> getMessagesByErrorType(@PathVariable("errorType") String errorType) {
+        return deadLetterService.getMessagesByErrorType(errorType);
     }
 
-    @GetMapping("/sourcetopic/{sourceTopic}")
+    @GetMapping("/sourcetopic/{topic}")
     @ResponseStatus(HttpStatus.OK)
-    public List<DeadLetterMessageDto> getMessagesBySourceTopic(@PathVariable("sourceTopic") String sourceTopic) {
-        return deadLetterService.getMessagesBySourceTopic(sourceTopic);
+    public List<DeadLetterMessageDto> getMessagesByTopic(@PathVariable("topic") String sourceTopic) {
+        return deadLetterService.getMessagesByTopic(sourceTopic);
     }
 }

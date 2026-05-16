@@ -1,20 +1,24 @@
 package com.dlq.dlq_service.exception_handler;
 
 import jakarta.persistence.EntityNotFoundException;
-import org.hibernate.action.internal.EntityActionVetoException;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 
 import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class ExceptionController {
 
-    @ExceptionHandler({IllegalArgumentException.class})
+    @ExceptionHandler({
+            IllegalArgumentException.class, ConstraintViolationException.class,
+            MethodArgumentNotValidException.class, HandlerMethodValidationException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErrorDto handleIllegalArgumentException(IllegalArgumentException e) {
+    public ErrorDto handleBadRequestException(Exception e) {
         return new ErrorDto("Bad Request", e.getMessage(), LocalDateTime.now());
     }
 

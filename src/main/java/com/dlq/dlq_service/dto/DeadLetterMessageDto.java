@@ -1,22 +1,28 @@
 package com.dlq.dlq_service.dto;
 
-import com.dlq.dlq_service.enumeration.Status;
-import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 
-import java.time.LocalDateTime;
-
+@Data
 public class DeadLetterMessageDto {
+    @JsonProperty("transfer_id")
     @NotNull(message = "Message Id should be Not Null")
-    private Long messageId;
+    private String transferId;
+
     @NotNull(message = "Payload should be Not Null")
-    private JsonNode payload;
-    @NotNull(message = "Error Reason should be Not Null")
-    private String errorReason;
+    private String payload;
+
+    private String error;
+
+    @JsonProperty("error_type")
+    @NotNull(message = "Error Type should be Not Null")
+    private String errorType;
+
     @NotNull(message = "Source Topic should be Not Null")
-    private String sourceTopic;
+    private String topic;
+
     @NotNull(message = "Received Time should be Not Null")
-    private LocalDateTime receivedAt;
-    @NotNull(message = "Status should be Not Null")
-    private Status status;
+    private Long timestamp;
+
 }

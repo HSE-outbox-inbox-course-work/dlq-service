@@ -9,6 +9,6 @@ import java.util.List;
 
 @Repository
 public interface DeadLetterRepository extends JpaRepository<DeadLetterMessageEntity, Long> {
-    List<DeadLetterMessageEntity> findByStatus(Status status);
-    List<DeadLetterMessageEntity>  findBySourceTopic(String sourceTopic);
+    List<DeadLetterMessageEntity> findByErrorType(String errorType);
+    List<DeadLetterMessageEntity>  findByTopic(String topic);
 }
