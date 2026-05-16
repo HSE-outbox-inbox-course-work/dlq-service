@@ -24,5 +24,4 @@ public class DeadLetterMessageDto {
 
     @NotNull(message = "Received Time should be Not Null")
     private Long timestamp;
-
 }

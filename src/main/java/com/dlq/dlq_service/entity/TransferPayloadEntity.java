@@ -9,11 +9,13 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 @NoArgsConstructor
 @Entity
 @Getter
 @Setter
+@ToString
 @Table(name = "transfer_payload")
 public class TransferPayloadEntity {
 

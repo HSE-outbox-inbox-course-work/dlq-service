@@ -7,6 +7,9 @@ CREATE TABLE IF NOT EXISTS dead_letter_queue (
     topic       VARCHAR(255) NOT NULL,
     timestamp   BIGINT       NOT NULL,
     payload_id  BIGINT       UNIQUE,
+    status      VARCHAR(20)  NOT NULL CHECK (status IN ('DEAD', 'REPROCESSING', 'RESTORED', 'RETRY_EXHAUSTED')),
+    created_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    retry_count INTEGER      NOT NULL DEFAULT 0,
 
     CONSTRAINT  pk_dlq PRIMARY KEY (id),
 
@@ -35,7 +38,16 @@ COMMENT ON COLUMN dead_letter_queue.topic IS
 'Kafka topic, из которого получено сообщение';
 
 COMMENT ON COLUMN dead_letter_queue.timestamp IS
-'Timestamp получения сообщения из Kafka';
+'Время получения сообщения из Kafka в формате Unix timestamp';
 
 COMMENT ON COLUMN dead_letter_queue.payload_id IS
 'Ссылка на обработанный payload перевода';
+
+COMMENT ON COLUMN dead_letter_queue.status IS
+'Текущий статус сообщения в процессе обработки';
+
+COMMENT ON COLUMN dead_letter_queue.created_at IS
+'Timestamp сохранения сообщения в DLQ';
+
+COMMENT ON COLUMN dead_letter_queue.retry_count IS
+'Количество попыток повторной обработки сообщения';

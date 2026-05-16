@@ -1,12 +1,14 @@
 package com.dlq.dlq_service.controller;
 
 import com.dlq.dlq_service.dto.DeadLetterMessageDto;
+import com.dlq.dlq_service.dto.RetryResponseDto;
 import com.dlq.dlq_service.service.DeadLetterService;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -37,9 +39,15 @@ public class DeadLetterController {
         return deadLetterService.getMessagesByErrorType(errorType);
     }
 
-    @GetMapping("/sourcetopic/{topic}")
+    @GetMapping("/topic/{topic}")
     @ResponseStatus(HttpStatus.OK)
-    public List<DeadLetterMessageDto> getMessagesByTopic(@PathVariable("topic") String sourceTopic) {
-        return deadLetterService.getMessagesByTopic(sourceTopic);
+    public List<DeadLetterMessageDto> getMessagesByTopic(@PathVariable("topic") String topic) {
+        return deadLetterService.getMessagesByTopic(topic);
+    }
+
+    @PostMapping("/{id}/retry")
+    @ResponseStatus(HttpStatus.OK)
+    public RetryResponseDto retryPayloadToKafka(@PathVariable("id") @Positive(message = "Id should be > 0.") Long id) {
+        return deadLetterService.retryPayloadToKafka(id);
     }
 }

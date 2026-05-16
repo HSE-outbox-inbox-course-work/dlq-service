@@ -1,9 +1,12 @@
 package com.dlq.dlq_service.entity;
 
+import com.dlq.dlq_service.enumeration.Status;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -13,6 +16,8 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @Entity
@@ -48,4 +53,14 @@ public class DeadLetterMessageEntity {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "payload_id")
     private TransferPayloadEntity payload;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status")
+    private Status status;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @Column(name = "retry_count")
+    private Integer retryCount;
 }
