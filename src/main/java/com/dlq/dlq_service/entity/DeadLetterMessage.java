@@ -12,6 +12,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,7 +25,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Table(name = "dead_letter_queue")
-public class DeadLetterMessageEntity {
+public class DeadLetterMessage {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
@@ -52,7 +53,7 @@ public class DeadLetterMessageEntity {
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "payload_id")
-    private TransferPayloadEntity payload;
+    private TransferPayload payload;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
@@ -63,4 +64,11 @@ public class DeadLetterMessageEntity {
 
     @Column(name = "retry_count")
     private Integer retryCount;
+
+    @PrePersist
+    public void prePersist() {
+        if (createdAt == null) { createdAt = LocalDateTime.now(); }
+        if (retryCount == null) { retryCount = 0; }
+        if (status == null) { status = Status.DEAD; }
+    }
 }

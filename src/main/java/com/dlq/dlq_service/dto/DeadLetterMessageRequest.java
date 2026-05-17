@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
-public class DeadLetterMessageDto {
+public class DeadLetterMessageRequest {
     @JsonProperty("transfer_id")
     @NotNull(message = "Message Id should be Not Null")
     private String transferId;
@@ -13,6 +13,7 @@ public class DeadLetterMessageDto {
     @NotNull(message = "Payload should be Not Null")
     private String payload;
 
+    @NotNull(message = "Payload should be Not Null")
     private String error;
 
     @JsonProperty("error_type")

@@ -17,7 +17,7 @@ import lombok.ToString;
 @Setter
 @ToString
 @Table(name = "transfer_payload")
-public class TransferPayloadEntity {
+public class TransferPayload {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

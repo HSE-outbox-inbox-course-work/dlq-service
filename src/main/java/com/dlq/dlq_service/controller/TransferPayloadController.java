@@ -1,6 +1,6 @@
 package com.dlq.dlq_service.controller;
 
-import com.dlq.dlq_service.dto.TransferMessageDto;
+import com.dlq.dlq_service.dto.TransferPayloadResponse;
 import com.dlq.dlq_service.service.TransferPayloadService;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
@@ -21,13 +21,13 @@ public class TransferPayloadController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<TransferMessageDto> getAllPayloads() {
+    public List<TransferPayloadResponse> getAllPayloads() {
         return transferPayloadService.getAllPayloads();
     }
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public TransferMessageDto getPayloadById(@PathVariable("id") @Positive(message = "Id should be > 0.") Long id) {
+    public TransferPayloadResponse getPayloadById(@PathVariable("id") @Positive(message = "Id should be > 0.") Long id) {
         return transferPayloadService.getPayloadById(id);
     }
 }

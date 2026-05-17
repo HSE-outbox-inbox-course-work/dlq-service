@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-public class TransferMessageDto {
+public class TransferPayloadRequest {
     private Integer amount;
 
     @JsonProperty("to_account")

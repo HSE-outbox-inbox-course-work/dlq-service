@@ -1,7 +1,7 @@
 package com.dlq.dlq_service.controller;
 
-import com.dlq.dlq_service.dto.DeadLetterMessageDto;
-import com.dlq.dlq_service.dto.RetryResponseDto;
+import com.dlq.dlq_service.dto.DeadLetterMessageResponse;
+import com.dlq.dlq_service.dto.RetryResponse;
 import com.dlq.dlq_service.service.DeadLetterService;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
@@ -23,31 +23,31 @@ public class DeadLetterController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<DeadLetterMessageDto> getAllMessages() {
+    public List<DeadLetterMessageResponse> getAllMessages() {
         return deadLetterService.getAllMessages();
     }
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public DeadLetterMessageDto getMessageById(@PathVariable("id") @Positive(message = "Id should be > 0.") Long id) {
+    public DeadLetterMessageResponse getMessageById(@PathVariable("id") @Positive(message = "Id should be > 0.") Long id) {
         return deadLetterService.getMessageById(id);
     }
 
     @GetMapping("/errortype/{errorType}")
     @ResponseStatus(HttpStatus.OK)
-    public List<DeadLetterMessageDto> getMessagesByErrorType(@PathVariable("errorType") String errorType) {
+    public List<DeadLetterMessageResponse> getMessagesByErrorType(@PathVariable("errorType") String errorType) {
         return deadLetterService.getMessagesByErrorType(errorType);
     }
 
     @GetMapping("/topic/{topic}")
     @ResponseStatus(HttpStatus.OK)
-    public List<DeadLetterMessageDto> getMessagesByTopic(@PathVariable("topic") String topic) {
+    public List<DeadLetterMessageResponse> getMessagesByTopic(@PathVariable("topic") String topic) {
         return deadLetterService.getMessagesByTopic(topic);
     }
 
     @PostMapping("/{id}/retry")
     @ResponseStatus(HttpStatus.OK)
-    public RetryResponseDto retryPayloadToKafka(@PathVariable("id") @Positive(message = "Id should be > 0.") Long id) {
+    public RetryResponse retryPayloadToKafka(@PathVariable("id") @Positive(message = "Id should be > 0.") Long id) {
         return deadLetterService.retryPayloadToKafka(id);
     }
 }

@@ -1,17 +1,18 @@
 package com.dlq.dlq_service.mapper;
 
-import com.dlq.dlq_service.dto.DeadLetterMessageDto;
-import com.dlq.dlq_service.entity.DeadLetterMessageEntity;
+import com.dlq.dlq_service.dto.DeadLetterMessageRequest;
+import com.dlq.dlq_service.dto.DeadLetterMessageResponse;
+import com.dlq.dlq_service.entity.DeadLetterMessage;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = TransferPayloadMapper.class)
 public interface MessageMapper {
 
     @Mapping(target = "rawPayload", source = "payload")
     @Mapping(target = "payload", ignore = true)
-    DeadLetterMessageEntity toEntity(DeadLetterMessageDto dto);
+    DeadLetterMessage toEntity(DeadLetterMessageRequest dto);
 
-    @Mapping(target = "payload", source = "rawPayload")
-    DeadLetterMessageDto toDto(DeadLetterMessageEntity entity);
+    @Mapping(target = "payload", source = "payload")
+    DeadLetterMessageResponse toDto(DeadLetterMessage entity);
 }

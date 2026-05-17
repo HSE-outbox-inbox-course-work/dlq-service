@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class RetryResponseDto {
+public class RetryResponse {
     private Long id;
     private String status;
     private Integer retryCount;
