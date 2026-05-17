@@ -4,6 +4,8 @@ import com.dlq.dlq_service.dto.DeadLetterMessageRequest;
 import com.dlq.dlq_service.dto.DeadLetterMessageResponse;
 import com.dlq.dlq_service.dto.RetryResponse;
 import com.dlq.dlq_service.dto.TransferPayloadRequest;
+import com.dlq.dlq_service.dto.TransferPayloadResponse;
+import com.dlq.dlq_service.dto.UpdatePayloadRequest;
 import com.dlq.dlq_service.entity.DeadLetterMessage;
 import com.dlq.dlq_service.entity.TransferPayload;
 import com.dlq.dlq_service.enumeration.Status;
@@ -17,6 +19,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -70,10 +73,33 @@ public class DeadLetterService {
         return messageEntities.stream().map(messageMapper::toDto).toList();
     }
 
+    @Transactional
+    public TransferPayloadResponse updatePayload(Long messageId, UpdatePayloadRequest request) throws JsonProcessingException {
+        DeadLetterMessage message = deadLetterRepository.findById(messageId)
+                .orElseThrow(() -> new EntityNotFoundException("Dead message with id = %d not found".formatted(messageId)));
+
+        TransferPayload payload = message.getPayload();
+
+        payload.setAmount(request.getAmount());
+        payload.setToAccount(request.getToAccount());
+        payload.setTransferId(request.getTransferId());
+        payload.setFromAccount(request.getFromAccount());
+
+        String rawJson = objectMapper.writeValueAsString(request);
+        message.setRawPayload(rawJson);
+        deadLetterRepository.save(message);
+
+        return transferPayloadMapper.toDto(payload);
+    }
+
     public RetryResponse retryPayloadToKafka(Long id) {
         DeadLetterMessage messageEntity = deadLetterRepository.findById(id)
                 .orElseThrow(() ->
                         new EntityNotFoundException("Dead Message with id = %d not found".formatted(id)));
+
+        if (messageEntity.getTopic() == null) {
+            throw new IllegalStateException("Impossible retry: source topic of message is null");
+        }
 
         if (messageEntity.getStatus() == Status.RETRY_EXHAUSTED || messageEntity.getRetryCount() >= MAX_RETRY_COUNT) {
             messageEntity.setStatus(Status.RETRY_EXHAUSTED);
