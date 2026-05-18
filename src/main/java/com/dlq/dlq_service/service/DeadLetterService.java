@@ -110,22 +110,23 @@ public class DeadLetterService {
 
         messageEntity.setStatus(Status.REPROCESSING);
         messageEntity.setRetryCount(messageEntity.getRetryCount() + 1);
+        deadLetterRepository.save(messageEntity);
         log.info("Starting retry message with id = {}", id);
 
         try {
-            kafkaTemplate.send(messageEntity.getTopic(), messageEntity.getRawPayload()).get();
-            messageEntity.setStatus(Status.RESTORED);
+            String json = objectMapper.writeValueAsString(messageEntity.getPayload());
+            kafkaTemplate.send(messageEntity.getTopic(), json).get();
+            messageEntity.setStatus(Status.SENT_TO_KAFKA);
             deadLetterRepository.save(messageEntity);
-            log.info("Message with id = {} successfully restored", id);
+            log.info("Message with id = {} sent to Kafka topic {}", id, messageEntity.getTopic());
             return new RetryResponse(messageEntity.getId(), messageEntity.getStatus().name(),
                     messageEntity.getRetryCount(), "Message successfully sent to Kafka");
+
         } catch (Exception e) {
             messageEntity.setStatus(Status.DEAD);
             deadLetterRepository.save(messageEntity);
-
             return new RetryResponse(messageEntity.getId(), messageEntity.getStatus().name(),
                     messageEntity.getRetryCount(), "Retry failed: " + e.getMessage());
         }
-
     }
 }

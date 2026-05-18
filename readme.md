@@ -32,10 +32,11 @@ Producer -> Kafka -> DLQ Service -> PostgreSQL
 
 Сообщение может находиться в одном из состояний:
 
-* `DEAD` — сообщение попало в DLQ после ошибки обработки;
-* `REPROCESSING` — выполняется повторная отправка сообщения;
-* `RESTORED` — сообщение успешно повторно отправлено в Kafka;
-* `RETRY_EXHAUSTED` — превышен лимит повторных попыток обработки.
+* `DEAD` - сообщение попало в DLQ после ошибки обработки;
+* `REPROCESSING` - выполняется повторная отправка сообщения;
+* `SENT_TO_KAFKA` - сообщение повторно отправлено в Kafka;
+* `RETRY_EXHAUSTED` - превышен лимит повторных попыток обработки;
+* `RESTORED` - Kafka приняла сообщение и оно было востановлено.
 
 # Возможности
 
@@ -96,7 +97,7 @@ Producer -> Kafka -> DLQ Service -> PostgreSQL
   "payload": "{\"amount\":500,\"to_account\":\"ACC-2\",\"transfer_id\":\"tr-1001\",\"from_account\":\"ACC-1\"}",
   "error": "Validation failed",
   "error_type": "BUSINESS",
-  "topic": "transfers",
+  "topic": "accounts.money.transferred",
   "timestamp": 1778518636
 }
 ```

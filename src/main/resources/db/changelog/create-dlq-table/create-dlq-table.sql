@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS dead_letter_queue (
     topic       VARCHAR(255),
     timestamp   BIGINT,
     payload_id  BIGINT       UNIQUE,
-    status      VARCHAR(20)  NOT NULL CHECK (status IN ('DEAD', 'REPROCESSING', 'RESTORED', 'RETRY_EXHAUSTED')),
+    status      VARCHAR(20)  NOT NULL CHECK (status IN ('DEAD', 'REPROCESSING', 'RESTORED', 'RETRY_EXHAUSTED', 'SENT_TO_KAFKA')),
     created_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     retry_count INTEGER      NOT NULL DEFAULT 0,
 

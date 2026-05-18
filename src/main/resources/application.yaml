@@ -28,8 +28,8 @@ spring:
         spring.json.value.default.type: com.dlq.dlq_service.dto.DeadLetterMessageRequest
         spring.json.use.type.headers: false
 
-logging:
-  level:
-    org.springframework.kafka: DEBUG
-    org.springframework.kafka.listener: DEBUG
-    org.springframework.kafka.support.serializer: DEBUG
+#logging:
+#  level:
+#    org.springframework.kafka: DEBUG
+#    org.springframework.kafka.listener: DEBUG
+#    org.springframework.kafka.support.serializer: DEBUG
